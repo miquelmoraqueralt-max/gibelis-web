@@ -1,85 +1,561 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102f2a">
-  <title>Blackberry, Craigmore and Peterson | Creació i creixement d’empreses tecnològiques</title>
-  <meta name="description" content="Creem i impulsem negocis tecnològics B2B. Treballem amb fundadors i equips directius per validar oportunitats, guanyar els primers clients i obrir mercats internacionals.">
-  <link rel="alternate" hreflang="ca" href="index.html">
-  <link rel="alternate" hreflang="es" href="es.html">
-  <link rel="alternate" hreflang="en" href="en.html">
-  <link rel="alternate" hreflang="x-default" href="index.html">
-  <link rel="icon" href="crest.png" type="image/png">
-  <link rel="preload" href="fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="base.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackberry, Craigmore and Peterson | Gibelis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #07100C;
+      --bg-emerald: #0C1A14;
+      --surface-glass: rgba(15, 30, 24, 0.55);
+      --border-gold: rgba(197, 160, 89, 0.30);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --gold: #C5A059;
+      --gold-champagne: #E2C58A;
+      --ivory: #F5F4F0;
+      --sage-light: #A5B3AC;
+      --sage-muted: #66756D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% -5%, rgba(24, 54, 41, 0.62) 0%, transparent 70%),
+        radial-gradient(circle at 50% 35%, rgba(197, 160, 89, 0.06) 0%, transparent 46%),
+        linear-gradient(180deg, #07100C 0%, #0B1712 52%, #060E0A 100%);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Retícula arquitectònica fina amb difuminat radial */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(197, 160, 89, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(197, 160, 89, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 68% 58% at 50% 42%, black 15%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 58% at 50% 42%, black 15%, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Marc perimetral d'alta joieria editorial */
+    .viewport-frame {
+      position: fixed;
+      inset: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.14);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Capçalera minimalista */
+    header {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.1rem 3rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--sage-muted);
+      cursor: pointer;
+      padding: 0.25rem 0;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .lang-btn:hover {
+      color: var(--ivory);
+    }
+
+    .lang-btn.active {
+      color: var(--gold-champagne);
+    }
+
+    .lang-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .lang-sep {
+      color: rgba(255, 255, 255, 0.14);
+      font-size: 0.68rem;
+      user-select: none;
+    }
+
+    /* Cos central d'una sola pantalla */
+    main {
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      padding: 1.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeRise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Escut en negatiu amb halo suau */
+    .crest-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .crest-stage::before {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, rgba(18, 44, 33, 0.28) 48%, transparent 74%);
+      filter: blur(20px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .crest {
+      max-width: 310px;
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 20px 42px rgba(0, 0, 0, 0.7));
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .crest-stage:hover .crest {
+      transform: translateY(-3px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      opacity: 0.55;
+    }
+
+    .eyebrow::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.3;
+      max-width: 740px;
+      margin: 0 auto 2.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .headline em {
+      font-style: italic;
+      color: var(--gold-champagne);
+    }
+
+    /* Franja de 3 eixos estratègics */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      max-width: 820px;
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.035), transparent);
+      margin-bottom: 2.6rem;
+    }
+
+    .pillar {
+      padding: 1.35rem 1rem;
+      position: relative;
+      transition: background-color 0.35s ease;
+    }
+
+    .pillar:hover {
+      background-color: rgba(197, 160, 89, 0.045);
+    }
+
+    .pillar:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 24%;
+      height: 52%;
+      width: 1px;
+      background-color: var(--border-hairline);
+    }
+
+    .pillar-roman {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-name {
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+    }
+
+    /* Accions de contacte amb còpia ràpida */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 2.5rem;
+      background-color: rgba(197, 160, 89, 0.08);
+      border: 1px solid var(--gold);
+      color: var(--gold-champagne);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold);
+      color: var(--bg-obsidian);
+      box-shadow: 0 12px 32px rgba(197, 160, 89, 0.25);
+    }
+
+    .btn-primary svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.4rem;
+      background-color: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--sage-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--border-gold);
+      color: var(--ivory);
+    }
+
+    .btn-copy svg {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+    }
+
+    /* Peu de pàgina */
+    footer {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 3rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--sage-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-right {
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      font-size: 0.68rem;
+    }
+
+    @media (max-width: 768px) {
+      .viewport-frame {
+        inset: 8px;
+      }
+      header {
+        padding: 1.4rem 1.5rem 1rem;
+      }
+      main {
+        padding: 1.5rem 1.25rem 2rem;
+      }
+      .crest {
+        max-width: 245px;
+      }
+      .crest-stage {
+        margin-bottom: 1.75rem;
+      }
+      .headline {
+        margin-bottom: 2rem;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin-bottom: 2rem;
+      }
+      .pillar {
+        padding: 1rem;
+      }
+      .pillar:not(:last-child)::after {
+        right: 25%;
+        left: 25%;
+        top: auto;
+        bottom: 0;
+        width: 50%;
+        height: 1px;
+      }
+      .cta-row {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+      }
+      .btn-primary, .btn-copy {
+        width: 100%;
+        justify-content: center;
+      }
+      footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 1.25rem 1.5rem 1.6rem;
+      }
+    }
+  </style>
 </head>
-<body id="top">
-  <a class="skip" href="#main">Salta al contingut</a>
-  <header class="masthead">
-    <div class="mast-inner">
-      <a class="signature" href="index.html" aria-label="Blackberry, Craigmore and Peterson · Portada">
-        <img src="crest.png" width="150" height="193" alt="">
-        <span>Blackberry, Craigmore<br><i>and</i> Peterson</span>
-      </a>
-      <nav class="sections-nav" aria-label="Navegació">
-        <a href="#firm">La firma</a><a href="#services">Serveis</a><a href="#contact">Contacte</a>
-      </nav>
-      <nav class="languages" aria-label="Idioma"><a href="index.html" hreflang="ca" lang="ca" aria-label="Català" aria-current="page">CA</a><a href="es.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="en.html" hreflang="en" lang="en" aria-label="English">EN</a></nav>
-    </div>
+<body>
+
+  <div class="viewport-frame" aria-hidden="true"></div>
+
+  <header>
+    <a href="#" class="brand-tag">GIBELIS</a>
+    <nav class="lang-switcher" aria-label="Selector d'idioma">
+      <button class="lang-btn active" data-lang="ca" onclick="setLanguage('ca')">CAT</button>
+      <span class="lang-sep">/</span>
+      <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ESP</button>
+      <span class="lang-sep">/</span>
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">ENG</button>
+    </nav>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="main-title">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow hero-label">Creació d’empreses i assessorament estratègic</p>
-          <h1 id="main-title">Creem empreses. <em>Obrim mercats.</em></h1>
-          <p class="hero-intro">Ajudem fundadors i equips directius a convertir tecnologia en negoci. Treballem amb vosaltres per definir què vendre, guanyar els primers clients empresarials i trobar els socis que us permetin créixer en altres mercats.</p>
-          <div class="actions"><a class="primary" href="#contact">Parlem del vostre projecte</a><a class="secondary" href="#services">Explora els serveis</a></div>
-        </div>
-        <div class="hero-image"><img src="architecture.jpg" alt="" width="1122" height="1402" fetchpriority="high"></div>
+
+  <main>
+    <div class="crest-stage">
+      <img src="logo-negatiu.png" alt="Blackberry, Craigmore and Peterson - gibelis.com" class="crest">
+    </div>
+
+    <p class="eyebrow" id="eyebrow">Assessorament Internacional</p>
+
+    <h1 class="headline" id="headline">
+      Consultoria estratègica, consultoria tecnològica i <em>desenvolupament de negoci</em> per a empreses a nivell internacional.
+    </h1>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-roman">I</span>
+        <span class="pillar-name" id="p1">Consultoria Estratègica</span>
       </div>
-    </section>
-    <section id="services" aria-labelledby="services-title" class="services region">
-      <div class="layout service-layout">
-        <div class="section-copy"><p class="eyebrow dark-label">Serveis</p><h2 id="services-title">On intervenim</h2><p class="lead">La feina canvia segons el moment de l’empresa. El punt de partida és la decisió que teniu al davant.</p></div>
-        <div class="service-list">
-          <details open>
-            <summary><span>Creació de nous negocis</span><span class="toggle" aria-hidden="true"></span></summary>
-            <div class="detail-body"><p>Teniu una tecnologia o heu detectat una necessitat. Amb l’equip fundador, definim quin problema val la pena resoldre, qui té pressupost per resoldre’l i què cal demostrar abans d’invertir en el producte.</p><p class="result"><strong>Resultat de treball</strong>Una oferta inicial, un perfil de comprador i una prova de mercat amb criteris per decidir si cal continuar.</p></div>
-          </details>
-          <details>
-            <summary><span>Venda a grans empreses</span><span class="toggle" aria-hidden="true"></span></summary>
-            <div class="detail-body"><p>Quan un pilot desperta interès però la compra s’encalla, identifiquem qui utilitzarà el producte, qui assumirà el risc i qui pot autoritzar la despesa. Preparem i treballem les converses amb l’equip comercial.</p><p class="result"><strong>Resultat de treball</strong>Un pla per al compte prioritari i una proposta de pilot amb abast, preu i condicions de continuïtat.</p></div>
-          </details>
-          <details>
-            <summary><span>Obertura de mercats internacionals</span><span class="toggle" aria-hidden="true"></span></summary>
-            <div class="detail-body"><p>Comparem mercats a partir de la demanda, el procés de compra i el cost d’entrada. Decidim amb la direcció on té sentit vendre directament i on convé buscar un soci local.</p><p class="result"><strong>Resultat de treball</strong>Un mercat prioritzat, una selecció de comptes o socis i un pla per contrastar la demanda sobre el terreny.</p></div>
-          </details>
-          <details>
-            <summary><span>Direcció de noves iniciatives</span><span class="toggle" aria-hidden="true"></span></summary>
-            <div class="detail-body"><p>Ens incorporem com a suport a la direcció quan cal posar en marxa una línia de negoci, redefinir prioritats o adaptar l’operativa per créixer. Alineem producte, equip i vendes al voltant de la següent fita comercial.</p><p class="result"><strong>Resultat de treball</strong>Un pla operatiu amb responsables, decisions pendents i fites de negoci que la direcció pugui revisar.</p></div>
-          </details>
-          <details>
-            <summary><span>Avaluació d’oportunitats tecnològiques</span><span class="toggle" aria-hidden="true"></span></summary>
-            <div class="detail-body"><p>Abans de dedicar capital o temps d’enginyeria a una oportunitat, contrastem la necessitat del comprador, la maduresa de la tecnologia i les vies per comercialitzar-la.</p><p class="result"><strong>Resultat de treball</strong>Una tesi de negoci amb els supòsits crítics, els riscos comercials i les proves que justificarien la inversió següent.</p></div>
-          </details>
-        </div>
+      <div class="pillar">
+        <span class="pillar-roman">II</span>
+        <span class="pillar-name" id="p2">Consultoria Tecnològica</span>
       </div>
-    </section>
-    <section id="firm" aria-labelledby="firm-title" class="firm region">
-      <div class="layout firm-layout">
-        <div class="firm-intro"><p class="eyebrow dark-label">La firma</p><h2 id="firm-title">De la tecnologia a la taula de negociació.</h2><p class="firm-lead">Blackberry, Craigmore and Peterson, abans Mora &amp; Queralt Promotions, té els seus orígens en la representació comercial internacional. Des del rellançament de 2025, la firma se centra a crear empreses tecnològiques i a impulsar-ne el creixement.</p><p class="lead">Miquel Mora Queralt, copropietari de la firma, aporta més de vint anys d’experiència entre enginyeria, vendes i direcció general. Com a desenvolupador i director de tecnologia ha pres decisions de compra i implantació. Com a CEO i responsable comercial ha creat ofertes, negociat acords de distribució i dirigit equips internacionals.</p></div>
-        <div class="background"><h3>Trajectòria empresarial de Miquel Mora Queralt</h3>
-          <dl><div><dt>Ganetec Global Solutions</dt><dd>Com a CEO i responsable de desenvolupament de negoci, va construir un canal de distribució de programari d’analítica de vídeo en més de 36 països.</dd></div><div><dt>Vermont Solutions</dt><dd>Com a CEO des de 2015, ha dirigit una consultora tecnològica amb activitat a Espanya, els Estats Units, Xile i Panamà, especialitzada en àmbits com la computació d’alt rendiment, el núvol i la IA.</dd></div><div><dt>Tie Thunder</dt><dd>Com a cofundador, va passar de l’estudi de mercat al disseny d’una plataforma industrial d’IoT i en va provar la viabilitat en entorns reals, inclosa una planta solar.</dd></div></dl>
-        </div>
+      <div class="pillar">
+        <span class="pillar-roman">III</span>
+        <span class="pillar-name" id="p3">Desenvolupament de Negoci</span>
       </div>
-    </section>
-    <section class="contact region" id="contact" aria-labelledby="contact-title">
-      <div class="layout contact-layout"><div><p class="eyebrow hero-label">Contacte directe</p><h2 id="contact-title">Quin negoci voleu impulsar?</h2></div>
-      <div class="contact-right"><p>Expliqueu-nos què esteu construint, a qui voleu arribar i quina decisió us cal prendre ara.</p><a class="contact-email" href="mailto:info@gibelis.com">info@gibelis.com</a></div></div>
-    </section>
+    </div>
+
+    <div class="cta-row">
+      <a href="mailto:info@gibelis.com" class="btn-primary">
+        <span id="contact-btn">Contacte</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <button type="button" class="btn-copy" onclick="copyEmail()" id="copy-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="9" y="9" width="11" height="11" rx="1"/>
+          <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+        </svg>
+        <span id="copy-label">info@gibelis.com</span>
+      </button>
+    </div>
   </main>
-  <footer class="footer"><div class="layout footer-layout"><span>© 2026 Blackberry, Craigmore and Peterson</span><a href="#top">Torna a dalt</a><span class="domain">gibelis.com</span></div></footer>
+
+  <footer>
+    <span>&copy; <span id="year"></span> Blackberry, Craigmore and Peterson</span>
+    <span class="footer-right">gibelis.com</span>
+  </footer>
+
+  <script>
+    let currentLang = 'ca';
+
+    const translations = {
+      ca: {
+        eyebrow: "Assessorament Internacional",
+        headline: "Consultoria estratègica, consultoria tecnològica i <em>desenvolupament de negoci</em> per a empreses a nivell internacional.",
+        p1: "Consultoria Estratègica",
+        p2: "Consultoria Tecnològica",
+        p3: "Desenvolupament de Negoci",
+        contactBtn: "Contacte",
+        copied: "Adreça copiada"
+      },
+      es: {
+        eyebrow: "Asesoramiento Internacional",
+        headline: "Consultoría estratégica, consultoría tecnológica y <em>desarrollo de negocio</em> para empresas a nivel internacional.",
+        p1: "Consultoría Estratégica",
+        p2: "Consultoría Tecnológica",
+        p3: "Desarrollo de Negocio",
+        contactBtn: "Contacto",
+        copied: "Dirección copiada"
+      },
+      en: {
+        eyebrow: "International Advisory",
+        headline: "Strategic advisory, technology consulting, and <em>business development</em> for international enterprises.",
+        p1: "Strategic Advisory",
+        p2: "Technology Consulting",
+        p3: "Business Development",
+        contactBtn: "Contact",
+        copied: "Address copied"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('headline').innerHTML = t.headline;
+      document.getElementById('p1').textContent = t.p1;
+      document.getElementById('p2').textContent = t.p2;
+      document.getElementById('p3').textContent = t.p3;
+      document.getElementById('contact-btn').textContent = t.contactBtn;
+      document.getElementById('copy-label').textContent = "info@gibelis.com";
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText("info@gibelis.com").then(() => {
+        const label = document.getElementById('copy-label');
+        label.textContent = translations[currentLang].copied;
+        setTimeout(() => {
+          label.textContent = "info@gibelis.com";
+        }, 2200);
+      });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
