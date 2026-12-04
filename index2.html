@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackberry, Craigmore and Peterson | Gibelis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #F8F6F1;
+      --green-dark: #1A3326;
+      --gold-antique: #B28E45;
+      --text-charcoal: #2C2C2C;
+      --text-muted: #66635B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.5rem 2rem;
+    }
+
+    /* Selector d'idiomes superior */
+    .top-bar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem 0.15rem;
+      transition: color 0.25s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--green-dark);
+    }
+
+    .lang-btn.active {
+      color: var(--green-dark);
+      font-weight: 500;
+      border-bottom: 1px solid var(--gold-antique);
+    }
+
+    .lang-sep {
+      color: rgba(178, 142, 69, 0.45);
+      user-select: none;
+    }
+
+    /* Contingut principal */
+    .container {
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      margin: auto;
+    }
+
+    .crest {
+      max-width: 330px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 1.75rem;
+      display: block;
+    }
+
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+      margin: 1.5rem auto;
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--green-dark);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .description {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(178, 142, 69, 0.25);
+    }
+
+    .pillar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.03em;
+    }
+
+    .pillar p {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      border: 1px solid var(--green-dark);
+      color: var(--green-dark);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: var(--green-dark);
+      color: var(--bg-ivory);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .crest {
+        max-width: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <nav class="lang-switcher" aria-label="Language selector">
+      <button class="lang-btn active" data-lang="ca" onclick="setLanguage('ca')">CAT</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ESP</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">ENG</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Escut i marca principal -->
+    <img src="logo.png" alt="Blackberry, Craigmore and Peterson - gibelis.com" class="crest">
+
+    <div class="divider"></div>
+
+    <p class="tagline" id="tagline">Holding d’Inversions, Gestió Patrimonial i Consultoria Estratègica</p>
+
+    <p class="description" id="description">
+      Acompanyem societats, grups empresarials i patrimonis familiars en la governança corporativa, 
+      l’assignació eficient de capital i el desenvolupament estratègic a llarg termini.
+    </p>
+
+    <section class="pillars">
+      <div class="pillar">
+        <h3 id="p1-title">Holding Empresarial</h3>
+        <p id="p1-desc">Participació, direcció i consolidació de societats amb visió de permanència.</p>
+      </div>
+      <div class="pillar">
+        <h3 id="p2-title">Gestió Patrimonial</h3>
+        <p id="p2-desc">Preservació, estructuració i optimització d’actius empresarials i immobiliaris.</p>
+      </div>
+      <div class="pillar">
+        <h3 id="p3-title">Consultoria de Negoci</h3>
+        <p id="p3-desc">Assessorament executiu, reestructuració operativa i govern corporatiu.</p>
+      </div>
+    </section>
+
+    <a href="mailto:info@gibelis.com" class="contact-btn" id="contact-btn">Contacte Institucional</a>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Blackberry, Craigmore and Peterson &mdash; gibelis.com
+  </footer>
+
+  <script>
+    const translations = {
+      ca: {
+        tagline: "Holding d’Inversions, Gestió Patrimonial i Consultoria Estratègica",
+        description: "Acompanyem societats, grups empresarials i patrimonis familiars en la governança corporativa, l’assignació eficient de capital i el desenvolupament estratègic a llarg termini.",
+        p1Title: "Holding Empresarial",
+        p1Desc: "Participació, direcció i consolidació de societats amb visió de permanència.",
+        p2Title: "Gestió Patrimonial",
+        p2Desc: "Preservació, estructuració i optimització d’actius empresarials i immobiliaris.",
+        p3Title: "Consultoria de Negoci",
+        p3Desc: "Assessorament executiu, reestructuració operativa i govern corporatiu.",
+        contactBtn: "Contacte Institucional"
+      },
+      es: {
+        tagline: "Holding de Inversiones, Gestión Patrimonial y Consultoría Estratégica",
+        description: "Acompañamos a sociedades, grupos empresariales y patrimonios familiares en la gobernanza corporativa, la asignación eficiente de capital y el desarrollo estratégico a largo plazo.",
+        p1Title: "Holding Empresarial",
+        p1Desc: "Participación, dirección y consolidación de sociedades con visión de permanencia.",
+        p2Title: "Gestión Patrimonial",
+        p2Desc: "Preservación, estructuración y optimización de activos empresariales e inmobiliarios.",
+        p3Title: "Consultoría de Negocio",
+        p3Desc: "Asesoramiento ejecutivo, reestructuración operativa y gobierno corporativo.",
+        contactBtn: "Contacto Institucional"
+      },
+      en: {
+        tagline: "Investment Holding, Asset Management & Strategic Advisory",
+        description: "We partner with corporations, business groups, and family offices in corporate governance, efficient capital allocation, and long-term strategic development.",
+        p1Title: "Corporate Holding",
+        p1Desc: "Equity participation, leadership, and consolidation of companies built for endurance.",
+        p2Title: "Asset Management",
+        p2Desc: "Preservation, structuring, and optimization of corporate and real estate assets.",
+        p3Title: "Business Advisory",
+        p3Desc: "Executive counsel, operational restructuring, and corporate governance.",
+        contactBtn: "Institutional Inquiries"
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('tagline').textContent = t.tagline;
+      document.getElementById('description').textContent = t.description;
+      document.getElementById('p1-title').textContent = t.p1Title;
+      document.getElementById('p1-desc').textContent = t.p1Desc;
+      document.getElementById('p2-title').textContent = t.p2Title;
+      document.getElementById('p2-desc').textContent = t.p2Desc;
+      document.getElementById('p3-title').textContent = t.p3Title;
+      document.getElementById('p3-desc').textContent = t.p3Desc;
+      document.getElementById('contact-btn').textContent = t.contactBtn;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
